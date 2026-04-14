@@ -1,0 +1,92 @@
+import { useState } from "react";
+import axios from "axios";
+import { useCartStore } from "../store/cartStore.jsx";
+import type { Product } from "./orders.tsx";
+
+ 
+
+
+
+export function ProductCard({product}: {product: Product}) {
+
+ const getCheckouts=useCartStore((state)=>state.getCheckouts);
+ 
+    const [cardQua,setCardQua]=useState(1);
+    
+   async function addToCart() {
+    await axios.post('/api/cart-items', {
+      productId: product.id,
+      quantity: cardQua
+    });
+
+    getCheckouts();
+  }
+
+  return ( 
+     <div  className="product-container">
+      
+          <div className="product-image-container">
+            <img className="product-image"
+              src={product.image} />
+          </div>
+
+          <div className="product-name limit-text-to-2-lines">
+         {product.name}
+          </div>
+
+          <div className="product-rating-container">
+            <img className="product-rating-stars"
+              src={`images/ratings/rating-${product.rating.stars*10}.png` }/>
+            <div className="product-rating-count link-primary">
+              {product.rating.count}
+            </div>
+          </div>
+
+          <div className="product-price">
+            ${(product.priceCents/100).toFixed(2)}
+          </div>
+
+          <div className="product-quantity-container"
+       >
+            <select value={`${cardQua}`}      onChange={(event)=>{setCardQua(Number(event.target.value));
+        
+            
+          }}>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+
+          <div className="product-spacer"></div>
+
+          <div className="added-to-cart">
+            <img src="images/icons/checkmark.png" />
+            Added
+          </div>
+
+          <button className="add-to-cart-button button-primary" onClick={()=>{ addToCart();
+         
+           
+            
+
+          
+          }}>
+            Add to Cart
+          </button>
+        </div>
+  )
+
+
+
+
+
+
+}
